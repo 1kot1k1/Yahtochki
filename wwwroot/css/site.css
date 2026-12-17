@@ -29,3 +29,173 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+/* Yacht admin editor */
+.admin-page {
+    --admin-ink: #12243a;
+    --admin-muted: #718096;
+    --admin-line: #e6ebf1;
+    --admin-gold: #c9a53a;
+    color: var(--admin-ink);
+    padding: 1.15rem 0 3.5rem;
+}
+.admin-shell { max-width: 1180px; margin: 0 auto; }
+.admin-breadcrumb { display: flex; align-items: center; gap: .65rem; color: #94a0ae; font-size: .9rem; margin-bottom: 1.25rem; }
+.admin-breadcrumb a { color: #5b6d82; text-decoration: none; }
+.admin-breadcrumb a:hover { color: var(--admin-gold); }
+.admin-page-heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.5rem; }
+.admin-eyebrow { color: #a1832d; font-size: .72rem; font-weight: 800; letter-spacing: .16em; }
+.admin-page-heading h1 { margin: .35rem 0 .35rem; color: var(--admin-ink); font-size: clamp(2rem, 3vw, 2.65rem); font-weight: 750; letter-spacing: -.04em; }
+.admin-page-heading p { margin: 0; color: var(--admin-muted); }
+.admin-back-link { display: inline-flex; align-items: center; gap: .5rem; padding: .7rem .95rem; border: 1px solid var(--admin-line); border-radius: .75rem; background: #fff; color: #465a70; text-decoration: none; font-weight: 650; white-space: nowrap; transition: .2s ease; }
+.admin-back-link:hover { border-color: #d3b65e; color: #8a6c1d; transform: translateY(-1px); }
+.admin-editor-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(290px, .8fr); gap: 1.25rem; align-items: start; }
+.admin-card { border: 1px solid #e8edf2; border-radius: 1.1rem; background: #fff; box-shadow: 0 16px 45px rgba(22, 38, 58, .07); }
+.admin-form-card { padding: clamp(1.15rem, 2.4vw, 2rem); }
+.admin-card-heading { display: flex; align-items: center; gap: .9rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--admin-line); margin-bottom: 1.35rem; }
+.admin-card-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; flex: 0 0 2.75rem; border-radius: .85rem; background: #f7f1df; color: #98771f; font-size: 1.15rem; }
+.admin-card-heading h2 { margin: 0 0 .2rem; color: var(--admin-ink); font-size: 1.15rem; font-weight: 750; }
+.admin-card-heading p { margin: 0; color: var(--admin-muted); font-size: .88rem; }
+.admin-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.05rem 1rem; }
+.admin-field { min-width: 0; }
+.admin-field-wide { grid-column: 1 / -1; }
+.admin-field .form-label { margin-bottom: .42rem; color: #33475d; font-size: .9rem; font-weight: 700; }
+.admin-field .form-control { min-height: 2.9rem; border: 1px solid #dfe6ed; border-radius: .7rem; color: #172a40; box-shadow: none; }
+.admin-field .form-control:focus { border-color: #c8a342; box-shadow: 0 0 0 .22rem rgba(201, 165, 58, .15); }
+.admin-field .form-control::placeholder { color: #aab4c0; }
+.admin-field .admin-description { min-height: 8.5rem; resize: vertical; }
+.admin-field-hint { display: block; margin-top: .42rem; color: #8592a1; font-size: .8rem; }
+.admin-field-error { display: block; margin-top: .3rem; color: #bd3b3b; font-size: .82rem; }
+.admin-validation-summary.validation-summary-errors { padding: .8rem 1rem; margin-bottom: 1rem; border: 1px solid #f3c8c8; border-radius: .7rem; background: #fff5f5; color: #a32d2d; }
+.admin-form-actions { display: flex; justify-content: flex-end; gap: .7rem; margin-top: 1.55rem; padding-top: 1.15rem; border-top: 1px solid var(--admin-line); }
+.admin-button { display: inline-flex; justify-content: center; align-items: center; gap: .5rem; min-height: 2.8rem; padding: .65rem 1.05rem; border: 1px solid transparent; border-radius: .7rem; font-weight: 700; text-decoration: none; transition: .2s ease; }
+.admin-button-primary { background: #142a42; color: #fff; }
+.admin-button-primary:hover { background: #203d5c; color: #fff; transform: translateY(-1px); box-shadow: 0 8px 18px rgba(20, 42, 66, .18); }
+.admin-button-secondary { border-color: var(--admin-line); background: #fff; color: #506177; }
+.admin-button-secondary:hover { border-color: #cbd5df; background: #f8fafc; color: #273c52; }
+.admin-preview-card { position: sticky; top: 1.25rem; padding: 1.25rem; }
+.admin-preview-heading { justify-content: space-between; align-items: start; }
+.admin-preview-badge { padding: .28rem .48rem; border-radius: 999px; background: #edf7f1; color: #31805a; font-size: .65rem; font-weight: 850; letter-spacing: .08em; }
+.admin-image-frame { position: relative; overflow: hidden; display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; border: 1px solid #e6ebf1; border-radius: .85rem; background: linear-gradient(135deg, #f1f5f8, #e8eef3); }
+.admin-image-preview { width: 100%; height: 100%; object-fit: cover; }
+.admin-image-preview.is-hidden, .admin-image-placeholder.is-hidden { display: none; }
+.admin-image-placeholder { display: flex; flex-direction: column; align-items: center; gap: .42rem; padding: 1.5rem; color: #8392a2; text-align: center; }
+.admin-placeholder-icon { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; margin-bottom: .25rem; border-radius: 1rem; background: #fff; color: #b19a5c; font-size: 1.55rem; box-shadow: 0 5px 16px rgba(24, 44, 66, .08); }
+.admin-image-placeholder strong { color: #526579; font-size: .95rem; }
+.admin-image-placeholder span:last-child { font-size: .82rem; }
+.admin-image-status { min-height: 2.4em; margin: .75rem 0 0; color: #8592a1; font-size: .82rem; line-height: 1.5; }
+@media (max-width: 900px) {
+    .admin-editor-grid { grid-template-columns: minmax(0, 1fr); }
+    .admin-preview-card { position: static; grid-row: 1; }
+    .admin-image-frame { max-height: 370px; }
+}
+@media (max-width: 575px) {
+    .admin-page { padding-top: .5rem; }
+    .admin-page-heading { align-items: start; flex-direction: column; }
+    .admin-back-link { order: -1; }
+    .admin-form-grid { grid-template-columns: minmax(0, 1fr); }
+    .admin-field-wide { grid-column: auto; }
+    .admin-form-actions { flex-direction: column-reverse; }
+    .admin-button { width: 100%; }
+}
+
+
+/* Yacht catalog and shared admin navigation */
+.admin-topbar { position: relative; z-index: 20; background: #10243a; color: #fff; box-shadow: 0 8px 26px rgba(13, 30, 48, .16); }
+.admin-topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; max-width: 1440px; min-height: 78px; padding: .8rem 2rem; margin: 0 auto; }
+.admin-brand { display: inline-flex; align-items: center; gap: .75rem; color: #fff; text-decoration: none; }
+.admin-brand:hover { color: #fff; }
+.admin-brand-mark { display: grid; place-items: center; width: 2.65rem; height: 2.65rem; border: 1px solid rgba(226, 190, 96, .55); border-radius: .85rem; color: #e2be60; font-size: 1.2rem; }
+.admin-brand-copy { display: flex; flex-direction: column; gap: .15rem; }
+.admin-brand-title { font-size: .99rem; font-weight: 850; letter-spacing: .11em; }
+.admin-brand-title strong { color: #e2be60; }
+.admin-brand-copy small { color: #aab8c7; font-size: .59rem; font-weight: 750; letter-spacing: .16em; }
+.admin-topbar-nav { display: flex; align-items: center; gap: .5rem; }
+.admin-topbar-link { padding: .65rem .85rem; border-radius: .65rem; color: #d3dce6; text-decoration: none; font-size: .9rem; font-weight: 650; transition: .18s ease; }
+.admin-topbar-link:hover { background: rgba(255,255,255,.08); color: #fff; }
+.admin-topbar-add { display: inline-flex; align-items: center; gap: .45rem; margin-left: .4rem; padding: .7rem 1rem; border-radius: .7rem; background: #d3b04d; color: #17283b; text-decoration: none; font-weight: 800; transition: .18s ease; }
+.admin-topbar-add:hover { background: #e1c263; color: #17283b; transform: translateY(-1px); }
+.admin-footer { margin-top: 2rem; border-top: 1px solid #e8edf2; background: #fff; }
+.admin-footer-inner { display: flex; justify-content: space-between; gap: 1rem; max-width: 1180px; padding: 1rem 1rem; margin: 0 auto; color: #8794a2; font-size: .75rem; letter-spacing: .04em; }
+.admin-list-heading { align-items: center; }
+.admin-list-heading .admin-button { flex: 0 0 auto; }
+.admin-yacht-list { overflow: hidden; }
+.admin-list-card-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem 1.4rem; border-bottom: 1px solid #e8edf2; }
+.admin-list-card-heading h2 { margin: 0 0 .2rem; color: #12243a; font-size: 1.08rem; font-weight: 750; }
+.admin-list-card-heading p { margin: 0; color: #718096; font-size: .84rem; }
+.admin-count-badge { display: grid; place-items: center; min-width: 2.25rem; height: 2.25rem; padding: 0 .55rem; border-radius: 999px; background: #f6f1e2; color: #85691f; font-weight: 800; }
+.admin-table-scroll { overflow-x: auto; }
+.admin-yacht-table { width: 100%; min-width: 920px; border-collapse: separate; border-spacing: 0; }
+.admin-yacht-table th { padding: .9rem .8rem; border-bottom: 1px solid #e8edf2; background: #fbfcfd; color: #7d8b9b; font-size: .7rem; font-weight: 800; letter-spacing: .09em; text-align: left; text-transform: uppercase; white-space: nowrap; }
+.admin-yacht-table th:first-child, .admin-yacht-table td:first-child { padding-left: 1.4rem; }
+.admin-yacht-table th:last-child, .admin-yacht-table td:last-child { padding-right: 1.4rem; }
+.admin-yacht-table td { padding: 1rem .8rem; border-bottom: 1px solid #edf0f4; color: #475b70; font-size: .88rem; vertical-align: middle; }
+.admin-yacht-table tbody tr:last-child td { border-bottom: 0; }
+.admin-yacht-table tbody tr:hover { background: #fcfcfa; }
+.admin-yacht-thumb { position: relative; display: grid; place-items: center; width: 76px; height: 58px; overflow: hidden; border: 1px solid #e6ebf1; border-radius: .65rem; background: linear-gradient(135deg,#f3f6f8,#e8edf2); }
+.admin-yacht-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.admin-thumb-fallback { display: grid; place-items: center; width: 100%; height: 100%; color: #b19a5c; font-size: 1.2rem; }
+.admin-yacht-name { max-width: 220px; color: #172b41; font-size: .92rem; font-weight: 750; line-height: 1.35; }
+.admin-yacht-id { margin-top: .25rem; color: #96a1ad; font-size: .73rem; }
+.admin-yacht-price { color: #82681f; font-weight: 800; white-space: nowrap; }
+.admin-spec-list { display: flex; flex-wrap: wrap; gap: .35rem; max-width: 230px; }
+.admin-spec-list span { padding: .24rem .42rem; border: 1px solid #edf0f3; border-radius: .45rem; background: #fafbfc; color: #53677c; font-size: .74rem; white-space: nowrap; }
+.admin-description-clamp { display: -webkit-box; max-width: 285px; margin: 0; overflow: hidden; color: #718096; font-size: .82rem; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.admin-row-actions { display: flex; gap: .35rem; }
+.admin-icon-button { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid #e5eaf0; border-radius: .55rem; background: #fff; color: #566a7e; text-decoration: none; font-size: 1rem; font-weight: 750; transition: .18s ease; }
+.admin-icon-button:hover { border-color: #c9a53a; background: #fcf8ec; color: #836719; }
+.admin-icon-danger:hover { border-color: #f0c8c8; background: #fff4f4; color: #b53b3b; }
+.admin-empty-state { display: flex; flex-direction: column; align-items: center; padding: 3.5rem 1rem; text-align: center; }
+.admin-empty-icon { display: grid; place-items: center; width: 3.8rem; height: 3.8rem; margin-bottom: .85rem; border-radius: 1.1rem; background: #f7f1df; color: #9c7d27; font-size: 1.5rem; }
+.admin-empty-state h3 { margin: 0 0 .4rem; color: #172b41; font-size: 1.1rem; }
+.admin-empty-state p { margin: 0 0 1.1rem; color: #718096; }
+.admin-details-card { display: grid; grid-template-columns: minmax(300px, .95fr) minmax(0, 1.15fr); gap: clamp(1.25rem, 3vw, 2.25rem); padding: clamp(1rem, 2.5vw, 2rem); }
+.admin-detail-photo { position: relative; display: grid; place-items: center; min-height: 300px; overflow: hidden; border-radius: .9rem; background: linear-gradient(135deg,#f1f5f8,#e5ebf1); }
+.admin-detail-photo img { width: 100%; height: 100%; max-height: 470px; object-fit: cover; }
+.admin-detail-photo-fallback { display: grid; place-items: center; min-height: 300px; color: #b19a5c; font-size: 3rem; }
+.admin-detail-content { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: .5rem 0; }
+.admin-detail-topline { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.admin-detail-label { color: #9b7d2c; font-size: .68rem; font-weight: 850; letter-spacing: .12em; }
+.admin-detail-price { color: #82681f; font-size: 1.05rem; font-weight: 850; }
+.admin-detail-content h2 { margin: .75rem 0 .55rem; color: #12243a; font-size: clamp(1.5rem, 2.5vw, 2.1rem); font-weight: 750; letter-spacing: -.03em; }
+.admin-detail-description { margin: 0; color: #687a8d; line-height: 1.7; white-space: pre-line; }
+.admin-detail-spec-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .65rem; margin-top: 1.35rem; }
+.admin-detail-spec { display: flex; flex-direction: column; gap: .35rem; min-width: 0; padding: .75rem; border: 1px solid #e9edf1; border-radius: .7rem; background: #fbfcfd; }
+.admin-detail-spec span { color: #8391a0; font-size: .75rem; }
+.admin-detail-spec strong { color: #344b62; font-size: .86rem; overflow-wrap: anywhere; }
+.admin-detail-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.45rem; }
+.admin-button-danger-outline { border-color: #f0cece; background: #fff; color: #a33b3b; }
+.admin-button-danger-outline:hover { background: #fff4f4; color: #8e2929; }
+.admin-delete-shell { max-width: 760px; }
+.admin-delete-card { padding: clamp(1.25rem, 4vw, 2.5rem); text-align: center; }
+.admin-delete-symbol { display: grid; place-items: center; width: 3.3rem; height: 3.3rem; margin: 0 auto 1rem; border-radius: 1rem; background: #fff0ef; color: #b63a35; font-size: 1.55rem; font-weight: 850; }
+.admin-danger-eyebrow { color: #b14c46; }
+.admin-delete-card h1 { margin: .4rem 0; color: #172b41; font-size: 2rem; font-weight: 750; }
+.admin-delete-intro { max-width: 480px; margin: 0 auto 1.35rem; color: #718096; line-height: 1.6; }
+.admin-delete-summary { display: flex; align-items: center; gap: .9rem; max-width: 430px; margin: 0 auto; padding: .75rem; border: 1px solid #e8edf2; border-radius: .8rem; text-align: left; }
+.admin-delete-thumb { display: grid; place-items: center; width: 76px; height: 58px; flex: 0 0 76px; overflow: hidden; border-radius: .6rem; background: #edf1f4; }
+.admin-delete-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.admin-delete-summary > div:last-child { display: flex; flex-direction: column; gap: .25rem; }
+.admin-delete-summary strong { color: #172b41; }
+.admin-delete-summary span { color: #82681f; font-size: .88rem; font-weight: 750; }
+.admin-delete-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .65rem; margin-top: 1.35rem; }
+.admin-button-danger { background: #b83e39; color: #fff; }
+.admin-button-danger:hover { background: #9f302c; color: #fff; }
+@media (max-width: 900px) {
+    .admin-details-card { grid-template-columns: minmax(0,1fr); }
+    .admin-detail-photo { min-height: 240px; max-height: 420px; }
+}
+@media (max-width: 575px) {
+    .admin-topbar-inner { align-items: flex-start; flex-direction: column; padding: .9rem 1rem; gap: .75rem; }
+    .admin-topbar-nav { width: 100%; flex-wrap: wrap; gap: .2rem; }
+    .admin-topbar-link { padding: .55rem .65rem; }
+    .admin-topbar-add { margin-left: auto; padding: .58rem .7rem; font-size: .82rem; }
+    .admin-footer-inner { flex-direction: column; gap: .25rem; }
+    .admin-list-heading { align-items: flex-start; }
+    .admin-list-heading > .admin-button { align-self: stretch; }
+    .admin-detail-spec-grid { grid-template-columns: 1fr; }
+    .admin-detail-actions, .admin-delete-actions { flex-direction: column; }
+    .admin-detail-actions .admin-button, .admin-delete-actions .admin-button { width: 100%; }
+}
+
+.admin-thumb-fallback[hidden], .admin-detail-photo-fallback[hidden] { display: none !important; }
+

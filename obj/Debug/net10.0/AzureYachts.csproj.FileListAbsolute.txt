@@ -251,7 +251,6 @@ C:\Users\Константин\Desktop\яхты\obj\Debug\net10.0\rjsmcshtml.dswa
 C:\Users\Константин\Desktop\яхты\obj\Debug\net10.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
 C:\Users\Константин\Desktop\яхты\obj\Debug\net10.0\scopedcss\bundle\AzureYachts.styles.css
 C:\Users\Константин\Desktop\яхты\obj\Debug\net10.0\scopedcss\projectbundle\AzureYachts.bundle.scp.css
-C:\Users\Константин\Desktop\яхты\obj\Debug\net10.0\compressed\opr2dy04ci-{0}-b9sayid5wm-b9sayid5wm.gz
 C:\Users\Константин\Desktop\яхты\obj\Debug\net10.0\compressed\avu9wfygl0-{0}-aksqn1qw8i-aksqn1qw8i.gz
 C:\Users\Константин\Desktop\яхты\obj\Debug\net10.0\compressed\gac8k22pgh-{0}-61n19gt1b8-61n19gt1b8.gz
 C:\Users\Константин\Desktop\яхты\obj\Debug\net10.0\compressed\d30fd8ru5m-{0}-wj8brde5t7-wj8brde5t7.gz
@@ -329,3 +328,5 @@ C:\Users\Константин\Desktop\яхты\obj\Debug\net10.0\AzureYachts.pdb
 C:\Users\Константин\Desktop\яхты\obj\Debug\net10.0\AzureYachts.genruntimeconfig.cache
 C:\Users\Константин\Desktop\яхты\obj\Debug\net10.0\ref\AzureYachts.dll
 C:\Users\Константин\Desktop\яхты\bin\Debug\net10.0\Microsoft.VisualStudio.SolutionPersistence.dll
+C:\Users\Константин\Desktop\яхты\obj\Debug\net10.0\AzureYachts.sourcelink.json
+C:\Users\Константин\Desktop\яхты\obj\Debug\net10.0\compressed\opr2dy04ci-{0}-25c6xprp0e-25c6xprp0e.gz

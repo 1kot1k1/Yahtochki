@@ -1,63 +1,122 @@
-﻿@model AzureYachts.Models.Yacht
+@model AzureYachts.Models.Yacht
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Новая яхта";
 }
 
-<h1>Create</h1>
+<div class="admin-page">
+    <div class="admin-shell">
+        <nav class="admin-breadcrumb" aria-label="Навигация">
+            <a asp-action="Index">Яхты</a><span aria-hidden="true">/</span><span>Новое предложение</span>
+        </nav>
 
-<h4>Yacht</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="Name" class="control-label"></label>
-                <input asp-for="Name" class="form-control" />
-                <span asp-validation-for="Name" class="text-danger"></span>
+        <div class="admin-page-heading">
+            <div>
+                <span class="admin-eyebrow">УПРАВЛЕНИЕ КАТАЛОГОМ</span>
+                <h1>Добавить яхту</h1>
+                <p>Заполни характеристики — новая яхта появится в каталоге после сохранения.</p>
             </div>
-            <div class="form-group">
-                <label asp-for="Price" class="control-label"></label>
-                <input asp-for="Price" class="form-control" />
-                <span asp-validation-for="Price" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="ImageUrl" class="control-label"></label>
-                <input asp-for="ImageUrl" class="form-control" />
-                <span asp-validation-for="ImageUrl" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Description" class="control-label"></label>
-                <input asp-for="Description" class="form-control" />
-                <span asp-validation-for="Description" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Length" class="control-label"></label>
-                <input asp-for="Length" class="form-control" />
-                <span asp-validation-for="Length" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Cabins" class="control-label"></label>
-                <input asp-for="Cabins" class="form-control" />
-                <span asp-validation-for="Cabins" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Speed" class="control-label"></label>
-                <input asp-for="Speed" class="form-control" />
-                <span asp-validation-for="Speed" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+            <a asp-action="Index" class="admin-back-link"><span aria-hidden="true">←</span> К списку яхт</a>
+        </div>
+
+        <form asp-action="Create" method="post" class="admin-editor-form">
+            <div asp-validation-summary="ModelOnly" class="admin-validation-summary"></div>
+            <div class="admin-editor-grid">
+                <section class="admin-card admin-form-card" aria-labelledby="create-details-title">
+                    <div class="admin-card-heading">
+                        <div class="admin-card-icon" aria-hidden="true">✦</div>
+                        <div><h2 id="create-details-title">Данные яхты</h2><p>Заполни основные сведения о предложении</p></div>
+                    </div>
+
+                    <div class="admin-form-grid">
+                        <div class="admin-field admin-field-wide">
+                            <label asp-for="Name" class="form-label">Название яхты</label>
+                            <input asp-for="Name" class="form-control" placeholder="Например, Yamaha FX Cruiser SVHO" autocomplete="off" />
+                            <span asp-validation-for="Name" class="admin-field-error"></span>
+                        </div>
+                        <div class="admin-field">
+                            <label asp-for="Price" class="form-label">Цена</label>
+                            <input asp-for="Price" class="form-control" placeholder="$ 22 000" />
+                            <span asp-validation-for="Price" class="admin-field-error"></span>
+                        </div>
+                        <div class="admin-field">
+                            <label asp-for="Length" class="form-label">Длина</label>
+                            <input asp-for="Length" class="form-control" placeholder="Например, 14,4 м" />
+                            <span asp-validation-for="Length" class="admin-field-error"></span>
+                        </div>
+                        <div class="admin-field">
+                            <label asp-for="Cabins" class="form-label">Каюты</label>
+                            <input asp-for="Cabins" class="form-control" placeholder="Например, 3 каюты" />
+                            <span asp-validation-for="Cabins" class="admin-field-error"></span>
+                        </div>
+                        <div class="admin-field">
+                            <label asp-for="Speed" class="form-label">Скорость</label>
+                            <input asp-for="Speed" class="form-control" placeholder="Например, 29 узлов" />
+                            <span asp-validation-for="Speed" class="admin-field-error"></span>
+                        </div>
+                        <div class="admin-field admin-field-wide">
+                            <label asp-for="Description" class="form-label">Описание</label>
+                            <textarea asp-for="Description" class="form-control admin-description" rows="5" placeholder="Расскажи об особенностях, оснащении и состоянии яхты"></textarea>
+                            <span asp-validation-for="Description" class="admin-field-error"></span>
+                        </div>
+                        <div class="admin-field admin-field-wide">
+                            <label asp-for="ImageUrl" class="form-label">Ссылка на главное фото</label>
+                            <input asp-for="ImageUrl" class="form-control" placeholder="https://example.com/yacht.jpg" autocomplete="url" />
+                            <span class="admin-field-hint">Вставь прямую ссылку на изображение — предпросмотр справа обновится автоматически.</span>
+                            <span asp-validation-for="ImageUrl" class="admin-field-error"></span>
+                        </div>
+                    </div>
+
+                    <div class="admin-form-actions">
+                        <a asp-action="Index" class="admin-button admin-button-secondary">Отмена</a>
+                        <button type="submit" class="admin-button admin-button-primary"><span aria-hidden="true">＋</span> Создать яхту</button>
+                    </div>
+                </section>
+
+                <aside class="admin-card admin-preview-card" aria-labelledby="create-preview-title">
+                    <div class="admin-card-heading admin-preview-heading">
+                        <div><h2 id="create-preview-title">Обложка карточки</h2><p>Так фото будет выглядеть в каталоге</p></div>
+                        <span class="admin-preview-badge">LIVE</span>
+                    </div>
+                    <div class="admin-image-frame">
+                        <img id="yachtImagePreview" src="@(Model?.ImageUrl ?? "")" alt="Предпросмотр яхты" class="admin-image-preview @(string.IsNullOrWhiteSpace(Model?.ImageUrl) ? "is-hidden" : "")" />
+                        <div id="yachtImagePlaceholder" class="admin-image-placeholder @(string.IsNullOrWhiteSpace(Model?.ImageUrl) ? "" : "is-hidden")">
+                            <span class="admin-placeholder-icon" aria-hidden="true">▧</span>
+                            <strong>Фото появится здесь</strong>
+                            <span>Добавь ссылку на изображение</span>
+                        </div>
+                    </div>
+                    <p id="yachtImageStatus" class="admin-image-status" aria-live="polite">Добавь ссылку, чтобы увидеть фото.</p>
+                </aside>
             </div>
         </form>
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
-
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        (() => {
+            const input = document.getElementById('ImageUrl');
+            const image = document.getElementById('yachtImagePreview');
+            const placeholder = document.getElementById('yachtImagePlaceholder');
+            const status = document.getElementById('yachtImageStatus');
+            if (!input || !image || !placeholder || !status) return;
+            const showPlaceholder = (message) => { image.classList.add('is-hidden'); placeholder.classList.remove('is-hidden'); status.textContent = message; };
+            const showImage = () => { image.classList.remove('is-hidden'); placeholder.classList.add('is-hidden'); status.textContent = 'Фото будет обложкой карточки.'; };
+            image.addEventListener('load', showImage);
+            image.addEventListener('error', () => showPlaceholder('Не удалось загрузить фото. Проверь ссылку.'));
+            input.addEventListener('input', () => {
+                const url = input.value.trim();
+                if (!url) { image.removeAttribute('src'); showPlaceholder('Добавь ссылку на изображение'); return; }
+                image.classList.add('is-hidden'); placeholder.classList.remove('is-hidden'); status.textContent = 'Загружаем фото…'; image.src = url;
+            });
+            if (input.value.trim()) input.dispatchEvent(new Event('input'));
+            else { image.removeAttribute('src'); showPlaceholder('Добавь ссылку на изображение'); }
+        })();
+    </script>
 }
+
+
+
+

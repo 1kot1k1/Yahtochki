@@ -1,63 +1,29 @@
-﻿@model AzureYachts.Models.Yacht
+@model AzureYachts.Models.Yacht
 
 @{
-    ViewData["Title"] = "Delete";
+    ViewData["Title"] = "Удаление яхты";
 }
 
-<h1>Delete</h1>
-
-<h3>Are you sure you want to delete this?</h3>
-<div>
-    <h4>Yacht</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Name)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Name)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Price)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Price)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.ImageUrl)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ImageUrl)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Description)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Description)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Length)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Length)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Cabins)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Cabins)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Speed)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Speed)
-        </dd>
-    </dl>
-    
-    <form asp-action="Delete">
-        <input type="hidden" asp-for="Id" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-action="Index">Back to List</a>
-    </form>
+<div class="admin-page">
+    <div class="admin-shell admin-delete-shell">
+        <nav class="admin-breadcrumb" aria-label="Навигация"><a asp-action="Index">Яхты</a><span aria-hidden="true">/</span><span>Удаление</span></nav>
+        <section class="admin-card admin-delete-card">
+            <div class="admin-delete-symbol" aria-hidden="true">!</div>
+            <span class="admin-eyebrow admin-danger-eyebrow">УДАЛЕНИЕ ПРЕДЛОЖЕНИЯ</span>
+            <h1>Удалить яхту?</h1>
+            <p class="admin-delete-intro">Предложение будет удалено из каталога. Это действие нельзя отменить.</p>
+            <div class="admin-delete-summary">
+                <div class="admin-delete-thumb">
+                    <img src="@Model.ImageUrl" alt="@Model.Name" onerror="this.hidden=true; this.nextElementSibling.hidden=false;" />
+                    <span class="admin-thumb-fallback" aria-hidden="true" hidden>⚓</span>
+                </div>
+                <div><strong>@Model.Name</strong><span>@Model.Price</span></div>
+            </div>
+            <form asp-action="Delete" method="post" class="admin-delete-actions">
+                <input type="hidden" asp-for="Id" />
+                <a asp-action="Index" class="admin-button admin-button-secondary">Оставить яхту</a>
+                <button type="submit" class="admin-button admin-button-danger"><span aria-hidden="true">×</span> Удалить</button>
+            </form>
+        </section>
+    </div>
 </div>

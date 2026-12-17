@@ -1,71 +1,91 @@
-﻿@model IEnumerable<AzureYachts.Models.Yacht>
+@using System.Linq
+@using AzureYachts.Models
+@model IEnumerable<Yacht>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Каталог яхт";
+    var yachts = Model?.ToList() ?? new List<Yacht>();
 }
 
-<h1>Index</h1>
+<div class="admin-page">
+    <div class="admin-shell">
+        <div class="admin-page-heading admin-list-heading">
+            <div>
+                <span class="admin-eyebrow">УПРАВЛЕНИЕ КАТАЛОГОМ</span>
+                <h1>Яхты</h1>
+                <p>Добавляй предложения и редактируй информацию о флоте.</p>
+            </div>
+            <a asp-action="Create" class="admin-button admin-button-primary"><span aria-hidden="true">＋</span> Добавить яхту</a>
+        </div>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Name)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Price)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ImageUrl)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Description)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Length)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Cabins)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Speed)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Name)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Price)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.ImageUrl)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Description)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Length)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Cabins)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Speed)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+        <section class="admin-card admin-yacht-list" aria-label="Список яхт">
+            <div class="admin-list-card-heading">
+                <div>
+                    <h2>Все предложения</h2>
+                    <p>Фото, цена и основные характеристики</p>
+                </div>
+                <span class="admin-count-badge">@yachts.Count</span>
+            </div>
+
+            @if (yachts.Count > 0)
+            {
+                <div class="admin-table-scroll">
+                    <table class="admin-yacht-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Фото</th>
+                                <th scope="col">Яхта</th>
+                                <th scope="col">Цена</th>
+                                <th scope="col">Характеристики</th>
+                                <th scope="col">Описание</th>
+                                <th scope="col"><span class="visually-hidden">Действия</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var item in yachts)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="admin-yacht-thumb">
+                                        <img src="@item.ImageUrl" alt="@item.Name" loading="lazy" onerror="this.hidden=true; this.nextElementSibling.hidden=false;" />
+                                        <span class="admin-thumb-fallback" aria-hidden="true" hidden>⚓</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="admin-yacht-name">@item.Name</div>
+                                    <div class="admin-yacht-id">Предложение №@item.Id</div>
+                                </td>
+                                <td><span class="admin-yacht-price">@item.Price</span></td>
+                                <td>
+                                    <div class="admin-spec-list">
+                                        <span>⚓ @item.Length</span>
+                                        <span>🛏️ @item.Cabins</span>
+                                        <span>🚀 @item.Speed</span>
+                                    </div>
+                                </td>
+                                <td><p class="admin-description-clamp">@item.Description</p></td>
+                                <td>
+                                    <div class="admin-row-actions">
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="admin-icon-button" title="Редактировать" aria-label="Редактировать @item.Name">✎</a>
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="admin-icon-button" title="Просмотреть" aria-label="Просмотреть @item.Name">↗</a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" class="admin-icon-button admin-icon-danger" title="Удалить" aria-label="Удалить @item.Name">×</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="admin-empty-state">
+                    <span class="admin-empty-icon" aria-hidden="true">⚓</span>
+                    <h3>Пока нет яхт</h3>
+                    <p>Добавь первое предложение — оно появится в каталоге.</p>
+                    <a asp-action="Create" class="admin-button admin-button-primary">Добавить яхту</a>
+                </div>
+            }
+        </section>
+    </div>
+</div>
