@@ -34,6 +34,7 @@ namespace AzureYachts.Controllers
             }
 
             var yacht = await _context.Yachts
+                .Include(m => m.Images)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (yacht == null)
             {

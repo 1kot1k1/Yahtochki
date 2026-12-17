@@ -19,6 +19,43 @@ namespace AzureYachts.Controllers
             _context = context;
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Add(int yachtId, string url)
+        {
+            var yacht = await _context.Yachts.FindAsync(yachtId);
+            if (yacht == null)
+            {
+                return NotFound();
+            }
+
+            if (string.IsNullOrWhiteSpace(url) || !Uri.TryCreate(url.Trim(), UriKind.Absolute, out var photoUri) ||
+                (photoUri.Scheme != Uri.UriSchemeHttp && photoUri.Scheme != Uri.UriSchemeHttps))
+            {
+                TempData["PhotoError"] = "Укажи корректную ссылку на изображение (http или https).";
+                return RedirectToAction("Details", "Yachts", new { id = yachtId });
+            }
+
+            _context.YachtImages.Add(new YachtImage { YachtId = yachtId, Url = url.Trim() });
+            await _context.SaveChangesAsync();
+            return RedirectToAction("Details", "Yachts", new { id = yachtId });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> RemoveFromYacht(int id, int yachtId)
+        {
+            var image = await _context.YachtImages.FirstOrDefaultAsync(photo => photo.Id == id && photo.YachtId == yachtId);
+            if (image == null)
+            {
+                return NotFound();
+            }
+
+            _context.YachtImages.Remove(image);
+            await _context.SaveChangesAsync();
+            return RedirectToAction("Details", "Yachts", new { id = yachtId });
+        }
+
         // GET: YachtImages
         public async Task<IActionResult> Index()
         {

@@ -329,4 +329,4 @@ C:\Users\Константин\Desktop\яхты\obj\Debug\net10.0\AzureYachts.gen
 C:\Users\Константин\Desktop\яхты\obj\Debug\net10.0\ref\AzureYachts.dll
 C:\Users\Константин\Desktop\яхты\bin\Debug\net10.0\Microsoft.VisualStudio.SolutionPersistence.dll
 C:\Users\Константин\Desktop\яхты\obj\Debug\net10.0\AzureYachts.sourcelink.json
-C:\Users\Константин\Desktop\яхты\obj\Debug\net10.0\compressed\opr2dy04ci-{0}-25c6xprp0e-25c6xprp0e.gz
+C:\Users\Константин\Desktop\яхты\obj\Debug\net10.0\compressed\opr2dy04ci-{0}-00kcydbqqe-00kcydbqqe.gz

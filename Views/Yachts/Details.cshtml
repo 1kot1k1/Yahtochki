@@ -32,5 +32,49 @@
                 </div>
             </div>
         </section>
+
+        <section class="admin-card yacht-gallery-section">
+            <div class="admin-card-heading yacht-gallery-heading">
+                <div><h2>Фотографии яхты</h2><p>Добавь ссылки на дополнительные снимки — они появятся в галерее.</p></div>
+            </div>
+
+            @if (TempData["PhotoError"] is string photoError)
+            {
+                <div class="yacht-photo-error" role="alert">@photoError</div>
+            }
+
+            <form asp-controller="YachtImages" asp-action="Add" method="post" class="yacht-photo-add-form">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="yachtId" value="@Model.Id" />
+                <label for="yacht-photo-url">Ссылка на фото</label>
+                <div class="yacht-photo-add-row">
+                    <input id="yacht-photo-url" name="url" type="url" placeholder="https://example.com/yacht-photo.jpg" required />
+                    <button class="admin-button admin-button-primary" type="submit">Добавить фото</button>
+                </div>
+            </form>
+
+            @if (Model.Images?.Any() == true)
+            {
+                <div class="yacht-photo-grid">
+                    @foreach (var photo in Model.Images)
+                    {
+                        <article class="yacht-photo-card">
+                            <img src="@photo.Url" alt="@Model.Name — дополнительное фото" loading="lazy" onerror="this.hidden=true; this.nextElementSibling.hidden=false;" />
+                            <div class="yacht-photo-fallback" hidden>Фото недоступно</div>
+                            <form asp-controller="YachtImages" asp-action="RemoveFromYacht" method="post" onsubmit="return confirm('Удалить это фото из галереи?');">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@photo.Id" />
+                                <input type="hidden" name="yachtId" value="@Model.Id" />
+                                <button type="submit" class="yacht-photo-remove">Удалить фото</button>
+                            </form>
+                        </article>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="yacht-gallery-empty">Дополнительных фотографий пока нет.</p>
+            }
+        </section>
     </div>
 </div>

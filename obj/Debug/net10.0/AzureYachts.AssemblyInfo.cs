@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AzureYachts")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+63a85f0a4e226b4f72cb6d461c32988332ec6789")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b212a20f56d83b018186dacd811a4c31d1ce6b7d")]
 [assembly: System.Reflection.AssemblyProductAttribute("AzureYachts")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AzureYachts")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
