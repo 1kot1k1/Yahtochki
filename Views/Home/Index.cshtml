@@ -1,0 +1,86 @@
+﻿@using AzureYachts.Models
+@model List<Yacht> /* Говорим странице, что она получит СПИСОК яхт */
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure Yachts | Элитные яхты</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌊</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">AZURE <span>YACHTS</span></div>
+        <nav>
+            <a href="#catalog">Каталог</a>
+            <a href="#">Услуги</a>
+            <a href="#">О нас</a>
+            <a href="#">Контакты</a>
+            <a href="/Yachts" style="color: red; border: 1px solid red; padding: 5px 10px; border-radius: 4px;">Admin</a>
+        </nav>
+    </header>
+
+    <!-- Слайдер (Оставили статичным для красоты) -->
+    <section class="hero-slider">
+        <div class="slides">
+            <div class="slide active" style="background-image: url('/img/1.jpg');"></div>
+            <div class="slide" style="background-image: url('/img/2.jpg');"></div>
+            <div class="slide" style="background-image: url('/img/3.jpg');"></div>
+        </div>
+        <div class="hero-content">
+            <h1>Твоя яхта уже ждёт!</h1>
+            <p>Коллекция премиальных яхт для тех, кто не признает границ.</p>
+            <a href="#catalog" class="btn">Выбрать яхту</a>
+        </div>
+    </section>
+
+    <!-- КАТАЛОГ (ДИНАМИЧЕСКИЙ) -->
+    <section class="catalog" id="catalog">
+        <h2 class="section-title">Актуальные предложения</h2>
+        <div class="grid">
+
+            @if (Model != null)
+            {
+                /* ЦИКЛ: Для каждой яхты в списке рисуем карточку */
+                foreach (var yacht in Model)
+                {
+                    <div class="yacht-card">
+                        <div class="card-image">
+                            <!-- Подставляем картинку из переменной -->
+                            <img src="@yacht.ImageUrl" alt="@yacht.Name">
+                        </div>
+                        <div class="card-info">
+                            <div class="card-header">
+                                <!-- Подставляем имя и цену -->
+                                <h3 class="yacht-name">@yacht.Name</h3>
+                                <span class="yacht-price">@yacht.Price</span>
+                            </div>
+
+                            <!-- Подставляем характеристики -->
+                            <div class="specs">
+                                <p class="specs-desc">@yacht.Description</p>
+
+                                <span>@yacht.Length</span>
+                                <span>@yacht.Cabins</span>
+                                <span>@yacht.Speed</span>
+                            </div>
+                            <a asp-action="Details" asp-route-id="@yacht.Id" class="details-btn">Подробнее</a>
+                        </div>
+                    </div>
+                }
+            }
+
+        </div>
+    </section>
+
+    <script src="~/js/script.js"></script>
+</body>
+</html>

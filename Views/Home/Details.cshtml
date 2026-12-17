@@ -1,0 +1,95 @@
+﻿@model AzureYachts.Models.Yacht
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@Model.Name | Azure Yachts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/style.css">
+
+    <!-- Иконка волны -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌊</text></svg>">
+</head>
+<body class="details-page">
+
+    <!-- Упрощенная шапка с кнопкой НАЗАД -->
+    <header>
+        <div class="logo">AZURE <span>YACHTS</span></div>
+        <a href="/" class="btn-back">← На главную</a>
+    </header>
+
+    <div class="details-container">
+        <!-- Блок 1: Главное фото и основные данные -->
+        <div class="details-hero">
+            <div class="details-img">
+                <img src="@Model.ImageUrl" alt="@Model.Name">
+            </div>
+
+            <div class="details-info">
+                <h1>@Model.Name</h1>
+                <p class="big-price">@Model.Price</p>
+
+                <div class="details-specs-grid">
+                    <div class="spec-item">
+                        <span>Длина</span>
+                        <strong>@Model.Length</strong>
+                    </div>
+                    <div class="spec-item">
+                        <span>Вместимость</span>
+                        <strong>@Model.Cabins</strong>
+                    </div>
+                    <div class="spec-item">
+                        <span>Скорость</span>
+                        <strong>@Model.Speed</strong>
+                    </div>
+                </div>
+
+                <div class="description-text">
+                    <h3>Обзор яхты</h3>
+                    <p>@Model.Description</p>
+                    <p>Это судно сочетает в себе безупречный дизайн и передовые технологии. Идеальный выбор для тех, кто ценит комфорт, скорость и безопасность. Интерьеры выполнены из премиальных материалов, а на палубе достаточно места для отдыха большой компанией.</p>
+                </div>
+
+                <button class="btn btn-buy">Связаться с дилером</button>
+            </div>
+        </div>
+
+        <div class="photo-gallery">
+            <h2>Фотогалерея</h2>
+
+            <div class="gallery-grid">
+                <!-- 1. Сначала выводим Главную обложку -->
+                <div class="gallery-image-wrapper">
+                    <img src="@Model.ImageUrl" class="gallery-item" alt="Cover Photo">
+                </div>
+
+                <!-- 2. Проверяем, есть ли дополнительные фото -->
+                @if (Model.Images != null && Model.Images.Count > 0)
+                {
+                    <!-- Цикл: выводим каждое доп. фото из списка -->
+                    foreach (var photo in Model.Images)
+                    {
+                        <div class="gallery-image-wrapper">
+                            <img src="@photo.Url" class="gallery-item" alt="Gallery Photo">
+                        </div>
+                    }
+                }
+            </div>
+
+            @if (Model.Images == null || Model.Images.Count == 0)
+            {
+                <p style="text-align: center; color: #888; grid-column: 1 / -1;">
+                    Для дополнительных подробностей обращайтесь к дилеру
+
+                </p>
+            }
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build AzureYachts",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "${workspaceFolder}/AzureYachts.csproj"],
+      "problemMatcher": "$msCompile",
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Run AzureYachts with watch",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["watch", "--project", "${workspaceFolder}/AzureYachts.csproj", "run", "--launch-profile", "https"],
+      "problemMatcher": "$msCompile",
+      "isBackground": true
+    }
+  ]
+}
